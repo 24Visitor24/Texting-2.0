@@ -1,0 +1,23 @@
+#   имя_функции (параметры функции - переменная: тип данных)
+def replace_symb(s: str, symb1: str, symb2: str):
+    #   при вызове вернуть результат МЕТОДА строки replace() 
+    return s.replace(symb1, symb2) 
+
+def find_symb(s: str, symb: str, start: int = 0, end: int = -1):
+    return s.find(symb, start, end)
+
+def count_symb(s: str, symb: str):
+    return s.count(symb)
+
+def index_symb(s: str, symb: str):
+    return s.index(symb)
+
+def split_text(s: str, sep: str = " "):
+    return s.split(sep)
+
+def output(a: int, b: int):
+    for i in range(text_lines_req):
+        s = str(i) + "." + text2[a : b].strip()
+        a += 100
+        b += 100
+        print(s)

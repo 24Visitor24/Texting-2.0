@@ -1,75 +1,39 @@
-"""
-Отображение единовременно 25 строк.
-Файл размером не более 1 МБ.
-"""
+import os,time
+
 
 text2 = """
 Привет, мир! Как дела? Что нового? 091 Привет, мир! Как дела? Что нового? 091Привет, мир! Как дела? Что нового? 091Привет, мир! Как дела? Что нового? 091
-
 Как дела? Что нового? Привет, мир! 1211 Как дела? Что нового? Привет, мир! 1211Как дела? Что нового? Привет, мир! 1211Как дела? Что нового? Привет, мир! 1211
-
 Что нового? Привет, мир! Как дела? 33212 Что нового? Привет, мир! Как дела? 33212Что нового? Привет, мир! Как дела? 33212Что нового? Привет, мир! Как дела? 33212
-
 Привет, мир! Как дела? Что нового? 091 Привет, мир! Как дела? Что нового? 091Привет, мир! Как дела? Что нового? 091Привет, мир! Как дела? Что нового? 091
-
 Как дела? Что нового? Привет, мир! 1211 Как дела? Что нового? Привет, мир! 1211Как дела? Что нового? Привет, мир! 1211Как дела? Что нового? Привет, мир! 1211
-
 Что нового? Привет, мир! Как дела? 33212 Что нового? Привет, мир! Как дела? 33212Что нового? Привет, мир! Как дела? 33212Что нового? Привет, мир! Как дела? 33212
 """
 
-text_length     = len(text2)
-text_words      = len(text2.split(" "))
-text_lines_req  = text_length // 100 + 1
-print(text_length, text_words, text_lines_req)
+while True:
+    text_length = len(text2)
+    text_words = len(text2.split(" "))
+    text_lines_req = text_length // 100 + 1
+    lines = text2.splitlines()
+    n = int(input('Введите нужную строку: '))
+    print(lines[n - 1])
 
-slicer_a = 0
-slicer_b = 100
+    if lines == 1:
+        for text_lines_req in range(1):
+            print(text_lines_req_1)
+    print(text_length, "- длина текста.", text_words, "- кол-во слов.", text_lines_req, "- кол-во строк.")
+    slicer_a = 0
+    slicer_b = 100
 
-#   имя_функции (параметры функции - переменная: тип данных)
-def replace_symb(s: str, symb1: str, symb2: str):
-    #   при вызове вернуть результат МЕТОДА строки replace() 
-    return s.replace(symb1, symb2) 
-
-def find_symb(s: str, symb: str, start: int = 0, end: int = -1):
-    return s.find(symb, start, end)
-
-def count_symb(s: str, symb: str):
-    return s.count(symb)
-
-def index_symb(s: str, symb: str):
-    return s.index(symb)
-
-#   здесь используется аргумент по умолчанию - " ". Если при вызове функции аргумента 
-#   не поступило, будет использован " ".
-def split_text(s: str, sep: str = " "):
-    return s.split(sep)
-
-#   вызов самописной функции по имени - передаём АРГУМЕНТЫ, функция возвращает результат
-#print(count_symb(text2, " "))
-
-#text2 = replace_symb(text2, "\n", "💩")
-#print(text2)
-
-def find_all_symb(s: str, symb: str):
-    symb_i = []
-    index = 0
-    print(symb_i)
-    while index != -1:
-        print(index)
-        index = find_symb(s, symb, index)
-        symb_i.append(index)
-        index += 1
+    symb=input("Введите искомую букву: ")
     
-    return symb_i
+    def find_all_symbol(s: str, symb: str):
+        for index, char in enumerate(text2):
+            number= 0
+            if char == symb:
+                number += index
+                print(f"[{str(number)[0::-1],symb}]", end=" | ")
     
-def output(a: int, b: int):
-    for i in range(text_lines_req):
-        
-        s = str(i) + "." + text2[a : b].strip()
-        a += 100
-        b += 100
-        print(s)
-
-#output(0, 100)
-text2 = replace_symb(text2, "\n", "[\\n]")
-print(find_all_symb(text2, "[\\n]"))
+    print(find_all_symbol(text2, symb))
+    time.sleep(5)
+    os.system('cls')
